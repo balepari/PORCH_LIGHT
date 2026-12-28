@@ -2,7 +2,10 @@
 Shelf boxes lighting system
 
 Illumina il cubicolo Kallax di cui si apre l'anta. Waveshare RP2040-Zero,
-strip SK6812 RGBCW (6000-6500K) e un reed per anta. Funziona senza rete.
+strip SK6812 RGBCW (6000-6500K) e un reed per anta. Funziona senza Wi-Fi.
+
+**Variante 230 V:** l'alimentatore e' sulla scheda, che si collega direttamente
+alla rete elettrica.
 
 ## Disposizione e pin
 
@@ -25,27 +28,46 @@ Schema completo: [PDF](hardware/porch_light.pdf), progetto KiCad 10 in
   - Canali non usati: pin 9, 10, 12 e 13 a GND.
 - **Catena dati:** dall'alto in basso, DOUT di una strip -> DIN della successiva.
 - **Alimentazione:** 5 V e GND in parallelo a ogni strip, un fusibile da 2 A per
-  colonna, 1000 uF sull'ingresso. GND in comune con l'RP2040-Zero.
+  colonna, 1000 uF all'uscita dell'alimentatore. GND in comune con l'RP2040-Zero.
 
-> **Non collegare insieme USB e alimentatore al pin 5V della scheda.** Sul PCB
-> togli il ponticello JP3 prima di collegare la USB e rimettilo alla fine. Senza
-> PCB, scollega il filo dei 5 V dalla scheda e lascia collegato GND.
+> **USB solo con la spina 230 V staccata e il ponticello JP3 tolto.** Rimetti JP3
+> prima di ridare corrente.
+
+## Sicurezza 230 V
+
+**Pericolo di morte: la zona in basso a destra della scheda e' a tensione di rete.**
+
+- Apri la scatola solo a spina staccata. Mai alimentare la scheda fuori dalla scatola.
+- Scatola chiusa in plastica autoestinguente (V-0), con fermacavo. Lascia 10 mm
+  liberi attorno all'alimentatore e almeno 5 mm sotto la scheda, con un foglio isolante.
+- Distanziali e viti in nylon, almeno vicino alla zona di rete.
+- Cavo a doppio isolamento 2x0,75 mm2 con spina, senza terra (Classe II). Fase e
+  neutro sui morsetti L e N di J7.
+- F3 e' un T1A ad alto potere di interruzione (T1AH250V, ceramico): non sostituirlo
+  con un valore maggiore.
+- Prima accensione: fatti controllare la scheda da un elettricista o da un tecnico
+  qualificato, e misura i 5 V senza strip collegate.
+
+L'alimentatore e' certificato, la scheda completa no.
 
 ## PCB
 
 ![PCB](hardware/porch_light_pcb.png)
 
-100 x 60 mm, 2 strati, fori M3 agli angoli. File per la produzione:
+100 x 118 mm, 2 strati, 6 fori M3. File per la produzione:
 `hardware/porch_light_gerber.zip`.
 
-Tutti i componenti sono SMD.
+I componenti a bassa tensione sono SMD. Quelli di rete (U3, F3, J7) sono passanti,
+per tenuta meccanica.
 
 | Rif. | Componente |
 |---|---|
 | U1 | RP2040-Zero, saldato di piatto dai castellati, USB verso il bordo |
 | U2 | 74AHCT125 SOIC-14 (3,9 mm) |
 | F1, F2 | portafusibile SMD 5x20 Schurter OGN-SMD, fusibile T2A |
-| J1 | Phoenix PTSM 0,5/2-2,5-V SMD (1771091): ingresso 5 V |
+| U3 | Mean Well IRM-30-5, 5 V 6 A (versione da circuito stampato, non ST) |
+| F3 | portafusibile chiuso 5x20 Schurter FPG4 con cappuccio, fusibile T1AH250V |
+| J7 | morsetto a vite RND 205-00078, passo 10 mm: ingresso 230 V~ |
 | J2, J3 | Phoenix PTSM 0,5/3-2,5-V SMD (1771101): strip SX e DX |
 | J4 | Phoenix PTSM 0,5/8-2,5-V SMD: reed SX1, SX2A, SX2B, SX3 |
 | J5 | Phoenix PTSM 0,5/4-2,5-V SMD: reed DX1, DX2 |
@@ -57,6 +79,9 @@ Tutti i componenti sono SMD.
 
 I morsetti PTSM sono a molla, filo dall'alto, massimo 0,5 mm2 e 6 A. Non usare
 la variante "HV", che ha un'impronta diversa.
+
+Le distanze della rete (8 mm verso la bassa tensione, 2,5 mm tra L e N) sono regole
+DRC in `hardware/porch_light.kicad_dru`. `controlla_230v.py` le verifica a parte.
 
 ### Rigenerare schema e PCB
 

@@ -29,7 +29,9 @@ pins+=[(14-i,'GP%d'%(13-i),'bidirectional',-2+i,-7,90) for i in range(5)]
 pins+=[(1+i,'GP%d'%i,'bidirectional',6,4-i,180) for i in range(9)]
 CUST={'RP2040-Zero':custom('RP2040-Zero','U','Waveshare RP2040-Zero, vista dall alto con USB in alto',(5*G,5.5*G,-6*G),pins),
 'LED_Strip_SK6812_RGBCW':custom('LED_Strip_SK6812_RGBCW','LED','Strip SK6812 RGBCW 5V, 18 LED (30 cm a 60 LED/m)',(5*G,3*G,-3*G),
- [(1,'DIN','input',-6,0,0),(2,'5V','power_in',0,4,270),(3,'GND','power_in',0,-4,90),(4,'DOUT','output',6,0,180)])}
+ [(1,'DIN','input',-6,0,0),(2,'5V','power_in',0,4,270),(3,'GND','power_in',0,-4,90),(4,'DOUT','output',6,0,180)]),
+'IRM-30-5':custom('IRM-30-5','U','Mean Well IRM-30-5, alimentatore isolato 85-305 Vac / 5 V 6 A, Classe II',(5*G,2.5*G,-2.5*G),
+ [(1,'AC/L','passive',-6,1,0),(2,'AC/N','passive',-6,-1,0),(3,'-V','power_out',6,-1,180),(4,'+V','power_out',6,1,180)])}
 from kicad_lib import parse
 open(out+'/porch_light.kicad_sym','w',encoding='utf8',newline='\n').write('(kicad_symbol_lib (version 20251024) (generator "porch_light") (generator_version "10.0")\n'+'\n'.join(CUST.values())+'\n)\n')
 open(out+'/sym-lib-table','w',newline='\n').write('(sym_lib_table\n  (version 7)\n  (lib (name "porch_light")(type "KiCad")(uri "${KIPRJMOD}/porch_light.kicad_sym")(options "")(descr "Simboli di PORCH_LIGHT"))\n)\n')
@@ -87,13 +89,20 @@ def nc(x,y):body.append(f'(no_connect (at {f(x*G)} {f(y*G)}) (uuid "{uid()}"))')
 def note(t,x,y,sz=1.5):body.append(f'(text {txt(t)} (exclude_from_sim no) (at {f(x*G)} {f(y*G)} 0) {eff(sz,"left top")} (uuid "{uid()}"))')
 # --- alimentazione
 note('ALIMENTAZIONE 5 V',6,6,2.5)
+# --- alimentatore da rete
+note('ALIMENTATORE 230 V~ -> 5 V',50,34,2.5)
+sym('Connector','Screw_Terminal_01x02','J7','230 V~',51,39,rp=(0,-1.5),vp=(0,2.6),fp='porch_light:RND_205-00078_P10.00mm',mir=True)
+w((53,39),(56.5,39)); lab('230V_L',53,39); sym('Device','Fuse','F3','T1A H 250V',58,39,90,fp='Fuse:Fuseholder_Cylinder-5x20mm_Schurter_FPG4_Vertical_Closed',rp=(0,-1.2),vp=(0,1.2))
+w((59.5,39),(63,39)); lab('230V_LF',59.5,39); w((53,40),(53,41),(63,41)); lab('230V_N',60.5,41)
+sym('porch_light','IRM-30-5','U3','IRM-30-5',69,40,fp='porch_light:MeanWell_IRM-30_THT',rp=(0,-3.2),vp=(0,3.2))
+w((75,39),(77,39)); pw('+5V',77,39); w((75,41),(77,41)); pw('GND',77,41)
+# --- morsetti SMD
 TT=lambda n:'TerminalBlock_Phoenix:TerminalBlock_Phoenix_PTSM-0,5-%d-2,5-V-SMD_1x0%d-1MP_P2.50mm_Vertical'%(n,n)
-T2=TT(2);T3=TT(3)
-sym('Connector','Screw_Terminal_01x02','J1','5V IN',9,13,rp=(0,-1.5),vp=(0,2.6),fp=T2,mir=True)
-w((11,13),(13,13),(15,13),(19,13),(21,13),(22.5,13)); w((11,14),(11,16),(15,16),(19,16))
+T3=TT(3)
+w((13,13),(15,13),(19,13),(21,13),(22.5,13))
 pw('+5V',13,13)
 sym('Device','C_Polarized','C1','1000uF 10V',15,14.5,fp='Capacitor_SMD:CP_Elec_10x10.5',rp=(1.2,-.5),vp=(1.2,.5),just='left')
-pw('GND',15,16); pw('PWR_FLAG',19,13); pw('PWR_FLAG',19,16,180)
+pw('GND',15,16)
 w((21,13),(21,18),(22.5,18))
 for i,(c,y) in enumerate((('SX',13),('DX',18))):
     sym('Device','Fuse','F%d'%(i+1),'2A',24,y,90,fp='Fuse:Fuseholder_Cylinder-5x20mm_Schurter_OGN-SMD_Horizontal_Open',rp=(0,-1.2),vp=(0,1.2))
@@ -161,12 +170,12 @@ def chain(c,y,zones,led,jp):
     nc(xs[-1]+6,y)
 chain('SX',61,[('SX1 anta',0),('SX2 cassetti',1),('SX3 anta',0)],1,'JP1')
 chain('DX',88,[('DX1 anta',0),('DX2 anta',0),('DX3 cassetti',1),('DX4 anta',0)],4,'JP2')
-note('NOTE\n\n1. Prima di collegare la USB togliere il ponticello JP3.\n    Rimetterlo a programmazione finita.\n\n2. Cassetti opzionali (DNP): LED2, LED6, SW6-SW9.\n    Senza la strip: chiudere il ponte JP1 / JP2.\n    Con la strip: togliere il ponte e mettere True\n    in firmware/config.py.\n\n3. Reed: contatto chiuso con il magnete vicino.\n    Pull-up interni di U1, nessuna resistenza esterna.\n\n4. R1 e R2 vicine a U2, C2 sui pin 14 e 7 di U2.\n\n5. Ogni strip LEDx: 30 cm, 18 LED.\n\n6. Cavo: 0,5 mm2 per 5 V e GND, 0,22 mm2 per dati e reed.\n\n7. Strip, reed, JP1 e JP2 sono fuori dalla scheda.',108,48,1.8)
+note('NOTE\n\n1. 230 V~: PERICOLO DI MORTE. Aprire la scatola solo a\n    spina staccata. USB solo con spina staccata e JP3 tolto.\n\n2. Cassetti opzionali (DNP): LED2, LED6, SW6-SW9.\n    Senza la strip: chiudere il ponte JP1 / JP2.\n    Con la strip: togliere il ponte e mettere True\n    in firmware/config.py.\n\n3. Reed: contatto chiuso con il magnete vicino.\n    Pull-up interni di U1, nessuna resistenza esterna.\n\n4. R1 e R2 vicine a U2, C2 sui pin 14 e 7 di U2.\n\n5. Ogni strip LEDx: 30 cm, 18 LED.\n\n6. Cavo: 0,5 mm2 per 5 V e GND, 0,22 mm2 per dati e reed.\n\n7. Strip, reed, JP1 e JP2 sono fuori dalla scheda.\n\n8. Rete: 8 mm da tutto il resto (porch_light.kicad_dru).\n    Cavo 2x0,75 mm2 con fermacavo, scatola isolante.',108,48,1.8)
 # giunzioni
 for p in sorted(set(ends)):
     k=ends.count(p)
     for a,b in wires:
         if p not in(a,b) and ((a[0]==b[0]==p[0] and min(a[1],b[1])<p[1]<max(a[1],b[1])) or (a[1]==b[1]==p[1] and min(a[0],b[0])<p[0]<max(a[0],b[0]))):k+=2
     if k>=3:body.append(f'(junction (at {f(p[0]*G)} {f(p[1]*G)}) (diameter 0) (color 0 0 0 0) (uuid "{uid()}"))')
-sch=f'(kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0") (uuid "{ROOT}") (paper "A3")\n(title_block (title "PORCH_LIGHT - Illuminazione Kallax") (date "2026-12-28") (rev "2") (comment 1 "RP2040-Zero, 74AHCT125, strip SK6812 RGBCW"))\n(lib_symbols '+'\n'.join(ser(s) for s in used.values())+')\n'+'\n'.join(body)+'\n(sheet_instances (path "/" (page "1"))) (embedded_fonts no))\n'
+sch=f'(kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0") (uuid "{ROOT}") (paper "A3")\n(title_block (title "PORCH_LIGHT 230V - Illuminazione Kallax") (date "2026-12-28") (rev "3") (comment 1 "Variante con alimentatore da rete IRM-30-5"))\n(lib_symbols '+'\n'.join(ser(s) for s in used.values())+')\n'+'\n'.join(body)+'\n(sheet_instances (path "/" (page "1"))) (embedded_fonts no))\n'
 open(out+'/porch_light.kicad_sch','w',encoding='utf8',newline='\n').write(sch)

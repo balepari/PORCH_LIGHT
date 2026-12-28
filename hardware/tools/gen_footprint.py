@@ -19,3 +19,20 @@ s.append(f'(zone (net 0) (net_name "") (layer "F.Cu") {u()} (name "sotto_modulo"
 s.append(')')
 open(o+'/RP2040-Zero_Castellated.kicad_mod','w',newline='\n').write('\n'.join(s)+'\n')
 open(sys.argv[1]+'/fp-lib-table','w',newline='\n').write('(fp_lib_table\n  (version 7)\n  (lib (name "porch_light")(type "KiCad")(uri "${KIPRJMOD}/porch_light.pretty")(options "")(descr "Footprint di PORCH_LIGHT"))\n)\n')
+
+# --- Mean Well IRM-30, vista dall'alto, origine al centro della custodia (quote dal datasheet 2026-04-03, che le da' in vista dal basso)
+s=['(footprint "MeanWell_IRM-30_THT" (version 20251028) (generator "porch_light") (layer "F.Cu")',
+'(descr "Mean Well IRM-30 AC/DC 30 W, 69.5x39x24 mm, https://www.meanwell.com/Upload/PDF/IRM-30/IRM-30-SPEC.PDF") (tags "ACDC IRM-30")',
+P('Reference','REF**',-2,'F.SilkS'),P('Value','MeanWell_IRM-30_THT',2,'F.Fab'),'(attr through_hole)']
+for n,x,y,d,sh in((1,-30.75,-15,2.5,'rect'),(2,-30.75,-9.5,2.5,'circle'),(3,30.75,-15,3.2,'circle'),(4,30.75,-6,3.2,'circle')):
+    s.append(f'(pad "{n}" thru_hole {sh} (at {x} {y}) (size {d} {d}) (drill 1.4) (layers "*.Cu" "*.Mask") {u()})')
+def box(x,y,l,w):return [L(*a,l,w) for a in((-x,-y,x,-y),(x,-y,x,y),(x,y,-x,y),(-x,y,-x,-y))]
+s+=box(34.75,19.5,'F.Fab',.1)+box(34.9,19.65,'F.SilkS',.15)+box(35.75,20.5,'F.CrtYd',.05)
+for t,x,y in(('L',-27.5,-15),('N',-27.5,-9.5),('-V',27,-15),('+V',27,-6)):s.append(T(t,x,y,'F.SilkS',1.2))
+s.append(')')
+open(o+'/MeanWell_IRM-30_THT.kicad_mod','w',newline='\n').write('\n'.join(s)+'\n')
+# --- morsetto RND 205-00078: quello di KiCad con i fori da 1,5 mm richiesti dal datasheet
+t=open(os.environ['KICAD10_FOOTPRINT_DIR']+'/TerminalBlock_RND.pretty/TerminalBlock_RND_205-00078_1x02_P10.00mm_Horizontal.kicad_mod',encoding='utf8').read()
+assert t.count('(drill 1.3)')==2 and t.count('(size 2.5 2.5)')==2
+t=t.replace('(drill 1.3)','(drill 1.5)').replace('(size 2.5 2.5)','(size 3 3)').replace('TerminalBlock_RND_205-00078_1x02_P10.00mm_Horizontal','RND_205-00078_P10.00mm')
+open(o+'/RND_205-00078_P10.00mm.kicad_mod','w',encoding='utf8',newline='\n').write(t)

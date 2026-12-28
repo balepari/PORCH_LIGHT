@@ -1,0 +1,11 @@
+(version 1)
+# 230 V verso bassa tensione: isolamento rinforzato, 8 mm in aria e in superficie
+(rule "rete_bassa_tensione"
+  (condition "A.NetClass == 'Rete' && B.NetClass != 'Rete'")
+  (constraint clearance (min 8mm))
+  (constraint creepage (min 8mm)))
+# tra conduttori di rete diversi
+(rule "rete_L_N"
+  (condition "A.NetClass == 'Rete' && B.NetClass == 'Rete' && A.NetName != B.NetName")
+  (constraint clearance (min 2.5mm))
+  (constraint creepage (min 2.5mm)))

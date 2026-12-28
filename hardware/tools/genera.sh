@@ -15,7 +15,7 @@ export PYTHONDONTWRITEBYTECODE=1
 
 "$PY" gen_schema.py "$O"
 "$PY" gen_footprint.py "$O"
-cp ../porch_light.kicad_pro "$O/"     # regole e impostazioni del progetto
+cp ../porch_light.kicad_pro ../porch_light.kicad_dru "$O/"     # regole e impostazioni del progetto
 "$CLI" sch upgrade --force "$N.kicad_sch" >/dev/null
 "$CLI" sym upgrade --force "$N.kicad_sym" >/dev/null
 # i comandi che non dipendono l'uno dall'altro girano insieme; se uno fallisce lo script si ferma
@@ -28,8 +28,9 @@ attendi
 "$PY" gen_pcb.py "$O" "$N.kicad_pcb" 0
 "$CLI" pcb drc --schematic-parity --severity-all --refill-zones --save-board -o "$O/drc.rpt" "$N.kicad_pcb"
 par "$PY" controlla_angoli.py "$N.kicad_pcb"
+par "$PY" controlla_230v.py "$N.kicad_pcb"
 par "$CLI" pcb export gerbers --layers F.Cu,B.Cu,F.Mask,B.Mask,F.Paste,F.SilkS,B.SilkS,Edge.Cuts -o "$O/gerber/" "$N.kicad_pcb"
 par "$CLI" pcb export drill --excellon-separate-th -o "$O/gerber/" "$N.kicad_pcb"
-par "$CLI" pcb render --side top -w 1600 --height 1100 -o "${N}_pcb.png" "$N.kicad_pcb"
+par "$CLI" pcb render --side top -w 1400 --height 1600 -o "${N}_pcb.png" "$N.kicad_pcb"
 attendi
 echo "Fatto: $O"
