@@ -8148,38 +8148,38 @@
 		(pin "6"
 			(uuid "6461a6e5-532c-55da-b2a5-34f264b4201b")
 		)
+		(pin "13"
+			(uuid "6ba0d1f5-dcbb-48b6-b053-78f3b85408e7")
+		)
 		(pin "1"
-			(uuid "423c341d-4bcc-4b8b-8601-783b3f740065")
-		)
-		(pin "2"
-			(uuid "49a709b8-704e-4492-b54b-e0fc7c9cfe83")
-		)
-		(pin "12"
-			(uuid "4d03901a-4842-4f4c-a3af-297d74cdb308")
+			(uuid "0f64a539-0314-449d-858c-1c071675631b")
 		)
 		(pin "9"
-			(uuid "3e4f6305-b37a-47f6-a7cc-f5de6ab64a48")
-		)
-		(pin "3"
-			(uuid "e3fe2f05-9fc6-428c-957e-823eae19bf64")
-		)
-		(pin "8"
-			(uuid "abf9d701-fc1f-4b5e-b550-fe223aa2aa4d")
-		)
-		(pin "14"
-			(uuid "eb497026-18a7-44eb-8591-f18af2a1f0ae")
+			(uuid "adb19595-1b2a-4925-8ada-37eedf05c754")
 		)
 		(pin "11"
-			(uuid "e9693b10-f97f-49e4-9751-2275bb2059be")
-		)
-		(pin "10"
-			(uuid "9693d69b-6397-4d20-8847-3cc0ce09db70")
-		)
-		(pin "13"
-			(uuid "8b5f4548-dae0-49e0-a09e-5c1244164703")
+			(uuid "6cc4159b-55e9-4410-9f14-5eb560d004d2")
 		)
 		(pin "7"
-			(uuid "930cc902-5ff0-4b82-881d-3b590171332c")
+			(uuid "90a12a21-84f1-4e48-9d86-8907ead0917b")
+		)
+		(pin "10"
+			(uuid "e8673ed8-c290-4e72-855f-0cde31a4c8da")
+		)
+		(pin "8"
+			(uuid "2ce83ccb-0b84-4af8-ace0-a005db0fa717")
+		)
+		(pin "12"
+			(uuid "74fa5c43-7f3c-4a43-bfc8-d745c8512019")
+		)
+		(pin "3"
+			(uuid "a6de2ed5-636f-4dca-a7e7-b2a8ef5717c0")
+		)
+		(pin "2"
+			(uuid "7115057f-db5e-4016-9f57-3d6215c15abb")
+		)
+		(pin "14"
+			(uuid "644fe676-ad39-46b0-9930-43cca01b80a8")
 		)
 		(instances
 			(project "porch_light"
@@ -9133,38 +9133,38 @@
 		(pin "13"
 			(uuid "5f912980-c130-51ef-94eb-b89144d5b380")
 		)
-		(pin "4"
-			(uuid "e20574c2-e92e-4309-a09d-5dd5ba0988d0")
-		)
-		(pin "3"
-			(uuid "fec31aae-2301-40e5-b337-9af24330a288")
-		)
-		(pin "10"
-			(uuid "776b65ca-4681-4663-90db-55eb5bf22733")
-		)
-		(pin "6"
-			(uuid "c9a60c23-80a7-4cae-a4e9-2a55512d9bcf")
+		(pin "1"
+			(uuid "7f6fdff0-0eb9-4696-8a73-e7bbd1ef7d9a")
 		)
 		(pin "8"
-			(uuid "2b14b3a1-c179-440c-b148-5ae8d4bc7f6f")
-		)
-		(pin "2"
-			(uuid "10b0095a-da89-439c-90d1-98468a7dfeea")
-		)
-		(pin "14"
-			(uuid "c84577fb-583f-42ed-8131-36a5e55bee0c")
+			(uuid "cf1ec75a-4be2-4e58-bd6f-cf987f2b1126")
 		)
 		(pin "5"
-			(uuid "c9c1c5f4-a6a0-4a46-9ba3-f15fec1f12a0")
+			(uuid "cdc379e3-5379-4538-a2e3-39240eab0f61")
 		)
-		(pin "9"
-			(uuid "2d0c0839-323c-4842-b79a-30dde8e604cb")
-		)
-		(pin "1"
-			(uuid "c489e7cc-dd1f-4323-860e-2b6b867f96f7")
+		(pin "3"
+			(uuid "4e36d8a8-0a2b-4ddb-8060-6cd24db06db3")
 		)
 		(pin "7"
-			(uuid "616556b2-3144-41aa-9f14-53dcc14dd339")
+			(uuid "2b94ce0f-9a33-4a44-a8d2-a3d4ec97efb6")
+		)
+		(pin "6"
+			(uuid "54a5b461-af27-496e-9a2b-1498f9621340")
+		)
+		(pin "9"
+			(uuid "02bdd520-6f51-4458-a376-4f1eae5a55eb")
+		)
+		(pin "2"
+			(uuid "0e048906-53d7-4ed9-9c9a-96dcea720ae2")
+		)
+		(pin "4"
+			(uuid "80a08b8a-1365-4dae-b5db-44898f93055e")
+		)
+		(pin "10"
+			(uuid "bfe362f1-46c2-47b7-9933-50526b00b550")
+		)
+		(pin "14"
+			(uuid "4bd7444e-2eae-431c-80d7-6bd4196b412f")
 		)
 		(instances
 			(project "porch_light"
@@ -10178,38 +10178,38 @@
 		(pin "10"
 			(uuid "5ef75cdb-93ee-5187-af7d-88fb4bd46fb6")
 		)
-		(pin "3"
-			(uuid "957aedf2-3d9c-4bcf-ae00-633238edfb1c")
-		)
-		(pin "7"
-			(uuid "98778a2c-91cd-49bc-b84b-fb2d091bd75f")
-		)
-		(pin "2"
-			(uuid "9dca3077-5149-4cf5-9972-da7679c6537d")
-		)
-		(pin "1"
-			(uuid "30d0199d-ce80-4131-818a-6d291cbc12ae")
-		)
-		(pin "14"
-			(uuid "c7e81f48-2e3d-417c-ba42-484b5b39708d")
-		)
-		(pin "12"
-			(uuid "f6306bfa-1d99-4f74-8e09-e8abcc7092bc")
-		)
 		(pin "13"
-			(uuid "5e9c2f2d-36ee-40ad-972a-c34e08f2fd3a")
-		)
-		(pin "6"
-			(uuid "9175276e-15c5-456f-8580-940c8d9b2d98")
+			(uuid "c845fb10-1a7f-41f8-ab1a-42eb7bc7aad1")
 		)
 		(pin "11"
-			(uuid "7318ab88-3c6e-4551-a3dc-ef07311c1663")
+			(uuid "4061fbcc-e205-4b5c-b48a-99de2df3f2fe")
 		)
-		(pin "4"
-			(uuid "0c0a7b87-a910-4620-926f-9dacb668fb7a")
+		(pin "12"
+			(uuid "b19821ea-99ea-4079-98b1-f3466e454535")
 		)
 		(pin "5"
-			(uuid "012a835a-58e1-4a3b-83a0-e8b6905029c0")
+			(uuid "c80ac764-eac0-4bce-8a99-bc2e034e8e36")
+		)
+		(pin "1"
+			(uuid "2e993c1d-b290-4431-bdd1-5535f8c0b7bd")
+		)
+		(pin "4"
+			(uuid "51b4cbb6-cd19-486f-9008-f4053efa02ac")
+		)
+		(pin "7"
+			(uuid "24adda01-b2f2-4f11-833e-660b72b9a7a2")
+		)
+		(pin "3"
+			(uuid "5e2244f0-042f-4e9b-89c9-84f79065d637")
+		)
+		(pin "2"
+			(uuid "3859e6a9-40bd-402a-9c52-f333c7718ac8")
+		)
+		(pin "6"
+			(uuid "e3031d9d-d124-4f69-8042-4a40f01489bb")
+		)
+		(pin "14"
+			(uuid "18fed5ff-03f4-46b9-9168-5784f66a46ec")
 		)
 		(instances
 			(project "porch_light"
@@ -10919,41 +10919,41 @@
 		(pin "14"
 			(uuid "20a33b5c-2a29-5826-a691-6d8a00311879")
 		)
+		(pin "8"
+			(uuid "b4522873-d29f-416a-8f0c-f005fb66c37e")
+		)
 		(pin "2"
-			(uuid "316da960-83de-44de-9798-25301875d148")
-		)
-		(pin "6"
-			(uuid "5ca8114a-0d49-419f-a298-a1992063e270")
-		)
-		(pin "1"
-			(uuid "e922e1f2-3c0c-454e-b4c9-23b91e04555a")
-		)
-		(pin "3"
-			(uuid "024cd3dd-202f-4989-bacb-6ba797a83350")
-		)
-		(pin "4"
-			(uuid "833a3f2a-3faf-4b61-b1f7-edf60f62ad3e")
-		)
-		(pin "5"
-			(uuid "b4e04786-328b-4662-93d8-2c7945b00648")
-		)
-		(pin "13"
-			(uuid "6c27195d-1273-49fd-ad06-36f7f3eb7bb5")
-		)
-		(pin "11"
-			(uuid "b677df3f-d94f-43cd-9627-0068f79a49b1")
+			(uuid "3e6d6b5e-c631-43b0-8e66-ed2209cacf42")
 		)
 		(pin "9"
-			(uuid "53bdc5f9-7923-4e97-a1bc-1428aaa4d1f9")
+			(uuid "70019bc6-86e0-4400-996c-0718e9282310")
+		)
+		(pin "6"
+			(uuid "6863342a-9046-4d36-a312-4e8f2a976e0c")
+		)
+		(pin "3"
+			(uuid "5aeb7970-1d10-445a-86fe-b1659eab5a86")
+		)
+		(pin "1"
+			(uuid "acc18dc9-c5c6-4ec7-ba02-3e8c7c83535d")
+		)
+		(pin "4"
+			(uuid "8a170e3a-116f-4376-b1bb-181ad403cc42")
+		)
+		(pin "11"
+			(uuid "db270300-db12-4c14-a519-ab1635414667")
 		)
 		(pin "12"
-			(uuid "ecd2c19c-caff-4b65-98f0-bc8183744a26")
+			(uuid "db8f8cf0-b26d-43b6-b043-c02df05f6f91")
 		)
-		(pin "8"
-			(uuid "363d1537-23f8-4dfc-b620-52029daebc1a")
+		(pin "13"
+			(uuid "6e79213d-0e40-4dc2-a607-92b07350593c")
 		)
 		(pin "10"
-			(uuid "7f2da2aa-0d26-4d37-8bb3-092d3d250fa6")
+			(uuid "bd49bf91-dd86-4d4c-9e22-6f845c08ef1a")
+		)
+		(pin "5"
+			(uuid "098816ed-49f5-4126-a3d4-a107205b8236")
 		)
 		(instances
 			(project "porch_light"
@@ -11266,38 +11266,38 @@
 		(pin "3"
 			(uuid "ed1abe8f-9d9b-5110-b7e7-58db3f7582bd")
 		)
-		(pin "12"
-			(uuid "baa40d5d-89ba-4809-a1ae-e0727b25b33d")
-		)
-		(pin "6"
-			(uuid "953b520f-28c6-4ebe-b88a-6cd89cacd3cb")
-		)
-		(pin "10"
-			(uuid "6fcbb66d-dd8a-48c5-8c9f-bffc9f8cf8a4")
-		)
-		(pin "8"
-			(uuid "c1bae2a3-089c-48a8-a98c-6d2d46ecad78")
-		)
 		(pin "5"
-			(uuid "630c7bcb-8f3d-4539-b752-796a17e324e2")
-		)
-		(pin "13"
-			(uuid "f4c484d3-849a-47fb-b1f4-0d1560046b40")
-		)
-		(pin "11"
-			(uuid "d18952ad-02c3-427a-93d4-5138a95793a5")
+			(uuid "0a64c824-832e-4a9b-a880-0f6156cf600f")
 		)
 		(pin "4"
-			(uuid "350b21de-df3f-49d9-9889-f6b542ee360d")
+			(uuid "d44bf80b-4add-4ac6-9645-1597d1b61acc")
 		)
-		(pin "9"
-			(uuid "09ae38b6-3953-4dc2-9d7a-a64e7040d8dd")
-		)
-		(pin "7"
-			(uuid "e3cb3cce-249e-48b2-85b4-1fbe4de660d9")
+		(pin "13"
+			(uuid "a672d70c-b82e-4d73-861c-15221eaef4f7")
 		)
 		(pin "14"
-			(uuid "0ce95c4f-5b1e-4714-b602-d1ff22b5e161")
+			(uuid "522365e3-3165-46df-8eef-6c06e80e3ca1")
+		)
+		(pin "7"
+			(uuid "cf950cb7-0ba8-49e1-93fe-f4bdf6f0188d")
+		)
+		(pin "11"
+			(uuid "14e371cb-5554-4c4f-b3f3-248549513d18")
+		)
+		(pin "9"
+			(uuid "04d0474f-d320-49f8-bad9-03f91d9c233c")
+		)
+		(pin "8"
+			(uuid "1050fbb3-8e63-4996-a0b3-55bafbcbe026")
+		)
+		(pin "10"
+			(uuid "8b16b337-d0f7-40ef-89f5-284c1a4ee083")
+		)
+		(pin "6"
+			(uuid "e1afa360-fa6f-494e-9205-fe46f7693fc7")
+		)
+		(pin "12"
+			(uuid "aa1b1289-8703-43e1-bff5-700f3ca8e6e7")
 		)
 		(instances
 			(project "porch_light"
@@ -11588,7 +11588,7 @@
 				)
 			)
 		)
-		(property "Footprint" "porch_light:RND_205-00078_P10.00mm"
+		(property "Footprint" "porch_light:CamdenBoss_CTB0202-2_P10.00mm"
 			(at 129.54 99.06 0)
 			(hide yes)
 			(show_name no)

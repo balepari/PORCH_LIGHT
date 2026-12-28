@@ -31,8 +31,10 @@ s+=box(34.75,19.5,'F.Fab',.1)+box(34.9,19.65,'F.SilkS',.15)+box(35.75,20.5,'F.Cr
 for t,x,y in(('L',-27.5,-15),('N',-27.5,-9.5),('-V',27,-15),('+V',27,-6)):s.append(T(t,x,y,'F.SilkS',1.2))
 s.append(')')
 open(o+'/MeanWell_IRM-30_THT.kicad_mod','w',newline='\n').write('\n'.join(s)+'\n')
-# --- morsetto RND 205-00078: quello di KiCad con i fori da 1,5 mm richiesti dal datasheet
+# --- morsetto CamdenBoss CTB0202/2 (= RS PRO 897-0963 = RND 205-00078, stesse quote):
+# impronta RND di KiCad con i fori da 1,5 mm richiesti dal datasheet
 t=open(os.environ['KICAD10_FOOTPRINT_DIR']+'/TerminalBlock_RND.pretty/TerminalBlock_RND_205-00078_1x02_P10.00mm_Horizontal.kicad_mod',encoding='utf8').read()
 assert t.count('(drill 1.3)')==2 and t.count('(size 2.5 2.5)')==2
-t=t.replace('(drill 1.3)','(drill 1.5)').replace('(size 2.5 2.5)','(size 3 3)').replace('TerminalBlock_RND_205-00078_1x02_P10.00mm_Horizontal','RND_205-00078_P10.00mm')
-open(o+'/RND_205-00078_P10.00mm.kicad_mod','w',encoding='utf8',newline='\n').write(t)
+t=t.replace('(drill 1.3)','(drill 1.5)').replace('(size 2.5 2.5)','(size 3 3)').replace('TerminalBlock_RND_205-00078_1x02_P10.00mm_Horizontal','CamdenBoss_CTB0202-2_P10.00mm')
+t=t.replace('terminal block RND 205-00078','terminal block CamdenBoss CTB0202/2, RS PRO 897-0963, RND 205-00078').replace('http://cdn-reichelt.de/documents/datenblatt/C151/RND_205-00078_DB_EN.pdf','https://www.camdenboss.com/products/datasheet/CTB0202_series_D.pdf')
+open(o+'/CamdenBoss_CTB0202-2_P10.00mm.kicad_mod','w',encoding='utf8',newline='\n').write(t)

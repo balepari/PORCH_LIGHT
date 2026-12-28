@@ -67,7 +67,7 @@ per tenuta meccanica.
 | F1, F2 | portafusibile SMD 5x20 Schurter OGN-SMD, fusibile T2A |
 | U3 | Mean Well IRM-30-5, 5 V 6 A (versione da circuito stampato, non ST) |
 | F3 | portafusibile chiuso 5x20 Schurter FPG4 con cappuccio, fusibile T1AH250V |
-| J7 | morsetto a vite RND 205-00078, passo 10 mm: ingresso 230 V~ |
+| J7 | morsetto a vite CamdenBoss CTB0202/2, passo 10 mm: ingresso 230 V~. Identici: RS PRO 897-0963, RND 205-00078 |
 | J2, J3 | Phoenix PTSM 0,5/3-2,5-V SMD (1771101): strip SX e DX |
 | J4 | Phoenix PTSM 0,5/8-2,5-V SMD: reed SX1, SX2A, SX2B, SX3 |
 | J5 | Phoenix PTSM 0,5/4-2,5-V SMD: reed DX1, DX2 |

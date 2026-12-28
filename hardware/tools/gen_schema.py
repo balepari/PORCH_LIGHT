@@ -91,7 +91,7 @@ def note(t,x,y,sz=1.5):body.append(f'(text {txt(t)} (exclude_from_sim no) (at {f
 note('ALIMENTAZIONE 5 V',6,6,2.5)
 # --- alimentatore da rete
 note('ALIMENTATORE 230 V~ -> 5 V',50,34,2.5)
-sym('Connector','Screw_Terminal_01x02','J7','230 V~',51,39,rp=(0,-1.5),vp=(0,2.6),fp='porch_light:RND_205-00078_P10.00mm',mir=True)
+sym('Connector','Screw_Terminal_01x02','J7','230 V~',51,39,rp=(0,-1.5),vp=(0,2.6),fp='porch_light:CamdenBoss_CTB0202-2_P10.00mm',mir=True)
 w((53,39),(56.5,39)); lab('230V_L',53,39); sym('Device','Fuse','F3','T1A H 250V',58,39,90,fp='Fuse:Fuseholder_Cylinder-5x20mm_Schurter_FPG4_Vertical_Closed',rp=(0,-1.2),vp=(0,1.2))
 w((59.5,39),(63,39)); lab('230V_LF',59.5,39); w((53,40),(53,41),(63,41)); lab('230V_N',60.5,41)
 sym('porch_light','IRM-30-5','U3','IRM-30-5',69,40,fp='porch_light:MeanWell_IRM-30_THT',rp=(0,-3.2),vp=(0,3.2))
