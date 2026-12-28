@@ -27,8 +27,36 @@ Schema completo: [PDF](hardware/porch_light.pdf), progetto KiCad 10 in
 - **Alimentazione:** 5 V e GND in parallelo a ogni strip, un fusibile da 2 A per
   colonna, 1000 uF sull'ingresso. GND in comune con l'RP2040-Zero.
 
-> **Non collegare insieme USB e alimentatore al pin 5V della scheda.** Per
-> programmarla scollega il filo dei 5 V dalla scheda e lascia collegato GND.
+> **Non collegare insieme USB e alimentatore al pin 5V della scheda.** Sul PCB
+> togli il ponticello JP3 prima di collegare la USB e rimettilo alla fine. Senza
+> PCB, scollega il filo dei 5 V dalla scheda e lascia collegato GND.
+
+## PCB
+
+![PCB](hardware/porch_light_pcb.png)
+
+100 x 60 mm, 2 strati, fori M3 agli angoli. File per la produzione:
+`hardware/porch_light_gerber.zip`.
+
+Tutti i componenti sono SMD.
+
+| Rif. | Componente |
+|---|---|
+| U1 | RP2040-Zero, saldato di piatto dai castellati, USB verso il bordo |
+| U2 | 74AHCT125 SOIC-14 (3,9 mm) |
+| F1, F2 | portafusibile SMD 5x20 Schurter OGN-SMD, fusibile T2A |
+| J1 | Phoenix PTSM 0,5/2-2,5-V SMD (1771091): ingresso 5 V |
+| J2, J3 | Phoenix PTSM 0,5/3-2,5-V SMD (1771101): strip SX e DX |
+| J4 | Phoenix PTSM 0,5/8-2,5-V SMD: reed SX1, SX2A, SX2B, SX3 |
+| J5 | Phoenix PTSM 0,5/4-2,5-V SMD: reed DX1, DX2 |
+| J6 | Phoenix PTSM 0,5/6-2,5-V SMD: reed DX3A, DX3B, DX4 |
+| JP3 | pin header SMD 1x2 verticale, passo 2,54 mm (pin 1 a sinistra), con ponticello |
+| C1 | elettrolitico SMD 1000 uF 10 V, 10x10,5 mm |
+| C2 | 100 nF 0805 |
+| R1, R2 | 330 ohm 1206 |
+
+I morsetti PTSM sono a molla, filo dall'alto, massimo 0,5 mm2 e 6 A. Non usare
+la variante "HV", che ha un'impronta diversa.
 
 ## Installazione
 

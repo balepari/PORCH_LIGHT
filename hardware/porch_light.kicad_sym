@@ -229,10 +229,10 @@
 			)
 		)
 		(symbol "RP2040-Zero_1_1"
-			(pin power_in line
-				(at -15.24 10.16 0)
+			(pin bidirectional line
+				(at 15.24 10.16 180)
 				(length 2.54)
-				(name "5V"
+				(name "GP0"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -247,10 +247,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at -15.24 7.62 0)
+			(pin bidirectional line
+				(at 15.24 7.62 180)
 				(length 2.54)
-				(name "GND"
+				(name "GP1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -265,10 +265,10 @@
 					)
 				)
 			)
-			(pin power_out line
-				(at -15.24 5.08 0)
+			(pin bidirectional line
+				(at 15.24 5.08 180)
 				(length 2.54)
-				(name "3V3"
+				(name "GP2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -284,9 +284,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 2.54 0)
+				(at 15.24 2.54 180)
 				(length 2.54)
-				(name "GP29"
+				(name "GP3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -302,9 +302,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 0 0)
+				(at 15.24 0 180)
 				(length 2.54)
-				(name "GP28"
+				(name "GP4"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -320,9 +320,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 -2.54 0)
+				(at 15.24 -2.54 180)
 				(length 2.54)
-				(name "GP27"
+				(name "GP5"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -338,9 +338,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 -5.08 0)
+				(at 15.24 -5.08 180)
 				(length 2.54)
-				(name "GP26"
+				(name "GP6"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -356,9 +356,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 -7.62 0)
+				(at 15.24 -7.62 180)
 				(length 2.54)
-				(name "GP15"
+				(name "GP7"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -374,9 +374,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 -10.16 0)
+				(at 15.24 -10.16 180)
 				(length 2.54)
-				(name "GP14"
+				(name "GP8"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -392,9 +392,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at -5.08 -17.78 90)
+				(at 5.08 -17.78 90)
 				(length 2.54)
-				(name "GP13"
+				(name "GP9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -410,9 +410,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at -2.54 -17.78 90)
+				(at 2.54 -17.78 90)
 				(length 2.54)
-				(name "GP12"
+				(name "GP10"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -446,9 +446,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 2.54 -17.78 90)
+				(at -2.54 -17.78 90)
 				(length 2.54)
-				(name "GP10"
+				(name "GP12"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -464,9 +464,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 5.08 -17.78 90)
+				(at -5.08 -17.78 90)
 				(length 2.54)
-				(name "GP9"
+				(name "GP13"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -482,9 +482,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 -10.16 180)
+				(at -15.24 -10.16 0)
 				(length 2.54)
-				(name "GP8"
+				(name "GP14"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -500,9 +500,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 -7.62 180)
+				(at -15.24 -7.62 0)
 				(length 2.54)
-				(name "GP7"
+				(name "GP15"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -518,9 +518,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 -5.08 180)
+				(at -15.24 -5.08 0)
 				(length 2.54)
-				(name "GP6"
+				(name "GP26"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -536,9 +536,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 -2.54 180)
+				(at -15.24 -2.54 0)
 				(length 2.54)
-				(name "GP5"
+				(name "GP27"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -554,9 +554,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 0 180)
+				(at -15.24 0 0)
 				(length 2.54)
-				(name "GP4"
+				(name "GP28"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -572,9 +572,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 2.54 180)
+				(at -15.24 2.54 0)
 				(length 2.54)
-				(name "GP3"
+				(name "GP29"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -589,10 +589,10 @@
 					)
 				)
 			)
-			(pin bidirectional line
-				(at 15.24 5.08 180)
+			(pin power_out line
+				(at -15.24 5.08 0)
 				(length 2.54)
-				(name "GP2"
+				(name "3V3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -607,10 +607,10 @@
 					)
 				)
 			)
-			(pin bidirectional line
-				(at 15.24 7.62 180)
+			(pin power_in line
+				(at -15.24 7.62 0)
 				(length 2.54)
-				(name "GP1"
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -625,10 +625,10 @@
 					)
 				)
 			)
-			(pin bidirectional line
-				(at 15.24 10.16 180)
+			(pin power_in line
+				(at -15.24 10.16 0)
 				(length 2.54)
-				(name "GP0"
+				(name "5V"
 					(effects
 						(font
 							(size 1.27 1.27)
