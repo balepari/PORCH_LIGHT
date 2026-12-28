@@ -55,7 +55,8 @@ annunci BTF 6000-6500 K. Chiedi conferma al venditore: il limite e' 6500 K.
 | | | in alternativa in Italia | [AlimentatoriShop](https://www.alimentatorishop.com/alimentatori-automazione-industriale/irm-30-5) | 20,67 EUR IVA inclusa | 251 |
 | F3 | 1 | Portafusibile chiuso Schurter FPG4 (cappuccio probabilmente compreso) | [3101.0045](https://www.digikey.com/en/products/detail/schurter-inc/3101-0045/1522959) | 5,95 | oltre 1.700 |
 | per F3 | 1 | Fusibile ceramico 5x20 T1AH250V | [0215001.MXP](https://www.digikey.com/en/products/detail/littelfuse-inc/0215001-MXP/777431) | 2,35 | 4.109 |
-| J7 | 1 | Morsetto a vite 2 poli, passo 10 mm | [RND 205-00078](https://cdn-reichelt.de/documents/datenblatt/C151/RND_205-00078_DB_EN.pdf) | 1,00 (s) | nv: nessun negozio trovato |
+| J7 | 1 | Morsetto a vite 2 poli, passo 10 mm | [RS PRO 897-0963](https://uk.rs-online.com/web/p/pluggable-terminal-blocks/8970963) (RS, confezione da 10) | 1,10 EUR | circa 1.200 (dato di fine 2025) |
+| | | lo stesso pezzo da Farnell | [CamdenBoss CTB0202/2](https://uk.farnell.com/camdenboss/ctb0202-2/terminal-block-wire-to-brd-2pos/dp/2493619) (minimo 10) | 0,47 GBP | 303 |
 | - | 1 | Scatola V-0, 150x221x63,5 mm esterni | [Hammond 1591XXFBK](https://octopart.com/part/hammond/1591XXFBK) | 12,35 | nv |
 | - | 1 | Cavo 2x0,75 mm2 con spina, fermacavo, distanziali in nylon, foglio isolante | generico | non cercato | - |
 | - | 5 | PCB 100x118 mm (oltre i 100x100 della tariffa base) | JLCPCB | da circa 9 per 5 pezzi (s) | su ordinazione |
