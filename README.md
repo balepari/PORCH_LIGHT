@@ -15,6 +15,9 @@ strip SK6812 RGBCW (6000-6500K) e un reed per anta. Funziona senza rete.
 
 ## Collegamenti
 
+Schema completo: [PDF](hardware/porch_light.pdf), progetto KiCad 10 in
+`hardware/porch_light.kicad_pro`.
+
 - **Reed:** un filo al GPIO, l'altro a GND. Il pull-up e' interno.
 - **74AHCT125:** pin 14 a 5 V, pin 7 a GND, 100 nF tra i due.
   - Colonna SX: GP14 -> pin 2, pin 3 -> 330 ohm -> DIN della prima strip. Pin 1 a GND.

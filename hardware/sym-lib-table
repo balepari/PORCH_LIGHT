@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "porch_light")(type "KiCad")(uri "${KIPRJMOD}/porch_light.kicad_sym")(options "")(descr "Simboli di PORCH_LIGHT"))
+)
