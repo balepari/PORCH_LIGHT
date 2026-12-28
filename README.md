@@ -58,6 +58,19 @@ Tutti i componenti sono SMD.
 I morsetti PTSM sono a molla, filo dall'alto, massimo 0,5 mm2 e 6 A. Non usare
 la variante "HV", che ha un'impronta diversa.
 
+### Rigenerare schema e PCB
+
+Schema, footprint e PCB sono generati dagli script in `hardware/tools/`. Serve
+KiCad 10 su Windows; da Git Bash:
+
+```
+bash hardware/tools/genera.sh
+```
+
+Il risultato, con i rapporti ERC e DRC, va in `hardware/tools/out/`. I file in
+`hardware/` non vengono toccati: le modifiche fatte a mano in KiCad non passano
+agli script.
+
 ## Installazione
 
 1. Installa MicroPython per RP2040: tieni premuto BOOT, collega l'USB e copia il

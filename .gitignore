@@ -3,3 +3,4 @@ IMG_3910.jpg
 *.kicad_prl
 *-backups/
 *.lck
+hardware/tools/out/
